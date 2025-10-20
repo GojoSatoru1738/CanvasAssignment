@@ -1,0 +1,60 @@
+<html>
+<head>
+  <title>Canvas Drawing</title>
+  <style>
+    canvas {
+      border: 1px solid black;
+      background-color: skyblue; /* sky */
+    }
+    button {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Draw on the Canvas</h1>
+  <button id="grassBtn">Add Dat Grasssss</button>
+  <button id="sunBtn">Sunlight</button>
+  <button id="boulderBtn">What does Patrick live under??</button>
+
+  <br><br> 
+  <canvas id="myCanvas" width="500" height="400"></canvas>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawGrass() {
+      ctx.fillStyle = "green";
+      ctx.fillRect(0, 300, canvas.width, 100); // bottom portion of canvas
+    }
+
+    function drawSun() {
+      ctx.beginPath();
+      ctx.arc(400, 80, 40, 0, Math.PI * 2); // x, y, radius
+      ctx.fillStyle = "yellow";
+      ctx.fill();
+      ctx.closePath();
+    }
+
+    function drawBoulder() {
+      ctx.beginPath();
+      ctx.moveTo(150, 290);
+      ctx.lineTo(140, 280);
+      ctx.lineTo(140, 240);
+      ctx.lineTo(170, 230);
+      ctx.lineTo(190, 250);
+      ctx.lineTo(180, 280);
+      ctx.closePath();
+      ctx.fillStyle = "gray";
+      ctx.fill();
+    }
+
+    document.getElementById("grassBtn").addEventListener("click", drawGrass);
+    document.getElementById("sunBtn").addEventListener("click", drawSun);
+    document.getElementById("boulderBtn").addEventListener("click", drawBoulder);
+  </script>
+
+</body>
+</html>
